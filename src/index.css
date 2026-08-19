@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    background-color: #FBF0ED;
+    color: #5A1C22;
+    font-family: 'Outfit', sans-serif;
+  }
+
+  h1, h2, h3, .font-serif {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FBF0ED;
+}
+::-webkit-scrollbar-thumb {
+  background: #E5B8BC;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5A1C22;
+}
+
+/* Glassmorphism Panels for Blush Theme */
+.glass-panel-blush {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(90, 28, 34, 0.12);
+}
+
+.glass-panel-burgundy {
+  background: rgba(90, 28, 34, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(229, 184, 188, 0.3);
+  color: #FBF0ED;
+}
+
+/* Typography Gradient */
+.text-burgundy-gradient {
+  background: linear-gradient(135deg, #5A1C22 0%, #7A2A32 50%, #401317 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -1,49 +1,38 @@
- # Airpop 
-> Cross-platform file transfer controlled by hand gestures. No app. No Bluetooth. Just a browser link.
+# Aesthera | Luxury Curly Hair Salon & Studio
 
-## Try it live
-**[airpop.onrender.com](https://airpop.onrender.com)**
+Aesthera is a bespoke luxury web application crafted exclusively for natural waves, curls, and coils (Type 2A to 4C). 
 
-## The problem
-Sending files between an Android and a Mac meant emailing them to myself. AirDrop is Apple-only. Google's Nearby Share is Android-only. Everything else requires an app install.
+## 🌟 Key Features
 
-## The solution
-Airpop works in the browser on any device. The interaction is simple:
+- **Blush & Burgundy Aesthetic**: Curated color palette featuring soft blush pink (`#FBF0ED`), deep burgundy plum (`#5A1C22`), soft rose (`#E5B8BC`), and pure white cards.
+- **Full-Bleed Hero & Sinusoidal Wave Transition**: High-resolution hero banner featuring diverse curly models, large serif typography (*Luxurious Hair Salon*), and an SVG wavy curve bottom edge transition.
+- **Scroll-Triggered Wave Animation Canvas**: Interactive HTML5 Canvas component with silky animated curl wave lines that dynamically react as you scroll.
+- **3D Orbital Image Wheel** (`@unlumen-ui/orbital-image-wheel` style): 360-degree rotating wheel showcasing her curl transformations with drag/swipe controls, auto-spin toggle, texture filters (Waves, Curls, Coils), and Before/After lightbox zoom.
+- **Curved Client Gallery** (`@unlumen-ui/list-view-icon` style): Arc sidebar menu with Before/After comparison slider (`↔`).
+- **Circular Instagram Reels Showcase**: Interactive video cards with play overlays, view stats, sound toggles, and Instagram integration (`@aestheracurlstudio`).
+- **Interactive Curl Pattern Diagnostic**: Type 2 Waves, Type 3 Curls, and Type 4 Coils care advice and pro tips.
+- **Multi-Step Appointment Scheduler**: Complete booking wizard with service selection, stylist chooser, date/time picker, client diagnostic notes, and instant confirmation ticket with celebratory confetti animation.
 
-- ✊ **Close fist** on Device 1 — grabs the file
-- 🖐 **Open palm** on Device 2 — receives the file
+## 🚀 Getting Started
 
-No install. No pairing. No cables. Just open the same URL on two devices.
-
-## How it works
-1. Both devices connect via WebSocket signalling server
-2. WebRTC establishes a peer-to-peer data channel
-3. MediaPipe detects hand gestures in real time via device camera
-4. Fist gesture on sender triggers `grab-gesture` socket event
-5. Open palm on receiver triggers `ready-gesture` → file transfer begins
-6. Files transfer directly device-to-device via WebRTC data channel
-
-## Tech stack
-| Layer | Technology |
-|-------|-----------|
-| Gesture detection | MediaPipe Hands |
-| P2P transfer | WebRTC Data Channel |
-| Signalling | Socket.io + WebSockets |
-| Backend | Node.js + Express |
-| Deployment | Render |
-
-## Run locally
+### 1. Install Dependencies
 ```bash
-git clone https://github.com/birmarwah006-glitch/airpop.git
-cd airpop
 npm install
-node server.js
 ```
-Open `http://localhost:3000` on two devices on the same network.
 
-## Built by
-Bir Marwah — 18 years old, Nagpur, India 🇮🇳
+### 2. Start Local Development Server
+```bash
+npm run dev
+```
+Open `http://localhost:3000` in your browser.
 
-Built in 48 hours. Got international users within hours of launch.
+### 3. Build for Production
+```bash
+npm run build
+```
 
-Twitter: [@BirMarwah456](https://twitter.com/BirMarwah456)
+## 🛠️ Tech Stack
+- **Framework**: React 18 + Vite
+- **Styling**: Tailwind CSS + Custom Glassmorphism
+- **Animations**: HTML5 Canvas + Canvas-Confetti + Framer Motion
+- **Icons**: Lucide React
