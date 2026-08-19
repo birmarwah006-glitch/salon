@@ -16,7 +16,6 @@ export default function ServicesSection({ onSelectService }) {
       {
         id: 'cut-1',
         title: 'Aesthera Signature Dry Curl Sculpt',
-        price: '$165',
         duration: '90 min',
         popular: true,
         curlTypes: 'Types 2A to 4C',
@@ -26,7 +25,6 @@ export default function ServicesSection({ onSelectService }) {
       {
         id: 'cut-2',
         title: 'DevaCut Precision Transformation',
-        price: '$180',
         duration: '105 min',
         popular: false,
         curlTypes: 'Types 3A to 3C',
@@ -36,7 +34,6 @@ export default function ServicesSection({ onSelectService }) {
       {
         id: 'cut-3',
         title: 'Rëzo Curl Cut & Bounce',
-        price: '$195',
         duration: '120 min',
         popular: false,
         curlTypes: 'Types 3C to 4C',
@@ -48,7 +45,6 @@ export default function ServicesSection({ onSelectService }) {
       {
         id: 'treat-1',
         title: 'Royal Organic Steam & Scalp Detox',
-        price: '$110',
         duration: '60 min',
         popular: true,
         curlTypes: 'All Textures & Scalp Types',
@@ -58,7 +54,6 @@ export default function ServicesSection({ onSelectService }) {
       {
         id: 'treat-2',
         title: 'Protein-Moisture Balance Surge',
-        price: '$95',
         duration: '45 min',
         popular: false,
         curlTypes: 'High Porosity / Damaged Curls',
@@ -70,7 +65,6 @@ export default function ServicesSection({ onSelectService }) {
       {
         id: 'col-1',
         title: 'Hand-Painted Pintura Curl Highlights',
-        price: '$240+',
         duration: '150 min',
         popular: true,
         curlTypes: 'Types 2B to 4A',
@@ -80,7 +74,6 @@ export default function ServicesSection({ onSelectService }) {
       {
         id: 'col-2',
         title: 'Botanical Curl Gloss & Shine Glaze',
-        price: '$90',
         duration: '45 min',
         popular: false,
         curlTypes: 'All Textures',
@@ -92,7 +85,6 @@ export default function ServicesSection({ onSelectService }) {
       {
         id: 'evt-1',
         title: 'Aesthera Bridal & Crown Updo',
-        price: '$210',
         duration: '90 min',
         popular: true,
         curlTypes: 'Types 2A to 4C',
@@ -112,11 +104,11 @@ export default function ServicesSection({ onSelectService }) {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white text-[#5A1C22] text-xs font-semibold uppercase tracking-widest mb-4 border border-[#E8D2CC] shadow-sm">
             <Scissors className="w-3.5 h-3.5" />
-            <span>Salon Menu & Pricing</span>
+            <span>Custom Curl Services</span>
           </div>
 
           <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#5A1C22] leading-tight mb-4">
-            Custom <span className="italic font-normal">Curl Services</span>
+            Custom <span className="italic font-normal">Curl Rituals</span>
           </h2>
 
           <p className="text-[#5A1C22]/80 text-sm sm:text-base font-light">
@@ -167,9 +159,6 @@ export default function ServicesSection({ onSelectService }) {
                 <div className="flex items-center justify-between gap-4 mb-4">
                   <span className="text-xs text-[#5A1C22] font-semibold flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5" /> {service.duration}
-                  </span>
-                  <span className="font-serif text-2xl sm:text-3xl font-bold text-[#5A1C22]">
-                    {service.price}
                   </span>
                 </div>
 

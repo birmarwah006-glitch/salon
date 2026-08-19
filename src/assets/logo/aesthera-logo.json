@@ -1,0 +1,247 @@
+{
+  "project": {
+    "name": "AESTHERA Logo",
+    "type": "luxury_brand_emblem",
+    "purpose": "Create the primary standalone logo for AESTHERA, replacing the existing star icon before the AESTHERA wordmark on the website."
+  },
+  "canvas": {
+    "width": 1024,
+    "height": 1024,
+    "unit": "px",
+    "aspect_ratio": "1:1",
+    "background": "transparent",
+    "export_background": "transparent"
+  },
+  "core_concept": {
+    "subject": "A single elegant classical woman",
+    "style": "minimalist Greco-Roman engraved line art",
+    "inspiration": [
+      "Ancient Greek pottery illustrations",
+      "Classical Greek female profile artwork",
+      "Greco-Roman sculpture aesthetics",
+      "Luxury fashion house emblems",
+      "Vintage engraved illustrations"
+    ],
+    "identity": "The woman herself is the logo. Do NOT place the woman inside a logo shape."
+  },
+  "woman": {
+    "count": 1,
+    "pose": "head and upper torso",
+    "orientation": "left-facing three-quarter classical profile",
+    "expression": "serene, graceful, sophisticated and confident",
+    "appearance": "timeless classical Greek/Roman woman",
+    "framing": "head, neck, shoulders and upper torso only",
+    "silhouette": "clean, recognizable and elegant",
+    "anatomy": "natural and simplified",
+    "modern_features": false
+  },
+  "face": {
+    "style": "classical Greek profile",
+    "features": [
+      "delicate straight nose",
+      "defined elegant jawline",
+      "soft lips",
+      "calm almond-shaped eye",
+      "refined facial proportions"
+    ],
+    "expression": "quiet and sophisticated",
+    "avoid": [
+      "photorealism",
+      "heavy makeup",
+      "exaggerated facial features",
+      "cartoon face",
+      "anime features"
+    ]
+  },
+  "hair": {
+    "style": "ornate classical Greco-Roman updo",
+    "details": [
+      "soft waves",
+      "small curls",
+      "intricate bun",
+      "subtle classical headband or diadem"
+    ],
+    "importance": "The hairstyle should create a distinctive silhouette that remains recognizable at small sizes.",
+    "detail_level": "elegant but simplified"
+  },
+  "clothing": {
+    "style": "classical Greco-Roman drapery",
+    "silhouette": "flowing and elegant",
+    "details": [
+      "soft fabric folds",
+      "one shoulder clasp",
+      "simple draped robe",
+      "minimal engraved fold lines"
+    ],
+    "avoid": [
+      "modern clothing",
+      "excessive fabric detail",
+      "overly complicated costume"
+    ]
+  },
+  "accessories": {
+    "earring": {
+      "type": "small classical teardrop earring",
+      "quantity": 1
+    },
+    "headpiece": {
+      "type": "subtle classical diadem",
+      "visibility": "minimal"
+    },
+    "branch": {
+      "type": "small olive or laurel branch",
+      "position": "held near the chest and extending upward beside the woman's face",
+      "purpose": "subtle classical reference, not a dominant element"
+    }
+  },
+  "illustration_style": {
+    "medium": "clean vector-style engraved line art",
+    "aesthetic": "luxury editorial + ancient Greek pottery",
+    "line_quality": "crisp, elegant and controlled",
+    "line_weight": "thin-to-medium with subtle variation",
+    "detail_level": "moderate",
+    "shading": "minimal",
+    "texture": "very subtle engraved texture",
+    "edges": "sharp and clean",
+    "finish": "premium, timeless and refined"
+  },
+  "colors": {
+    "primary_logo_color": "#E8E5DC",
+    "description": "warm greyish-white / soft ivory",
+    "background": "transparent",
+    "secondary_colors": [],
+    "gold": false,
+    "bright_white": false,
+    "gradient": false,
+    "shadow": false
+  },
+  "composition": {
+    "orientation": "vertical",
+    "centered": true,
+    "subject_position": "center",
+    "subject_occupancy": "approximately 70-80% of the 1024x1024 canvas",
+    "safe_area": "10-15% minimum margin on all sides",
+    "negative_space": "generous",
+    "visual_weight": "balanced",
+    "logo_should_work_without_text": true
+  },
+  "brand_identity": {
+    "brand_name": "AESTHERA",
+    "brand_positioning": [
+      "luxury",
+      "feminine",
+      "classical",
+      "artistic",
+      "timeless",
+      "premium",
+      "elegant"
+    ],
+    "design_goal": "The emblem should feel sophisticated enough to belong to a premium luxury beauty or hair brand."
+  },
+  "strict_logo_requirements": {
+    "woman_is_the_logo": true,
+    "standalone_symbol": true,
+    "text_inside_logo": false,
+    "wordmark": false,
+    "letters": false,
+    "circle": false,
+    "oval": false,
+    "badge": false,
+    "seal": false,
+    "label": false,
+    "frame": false,
+    "border": false,
+    "container_shape": false,
+    "star": false,
+    "extra_symbols": false,
+    "multiple_people": false
+  },
+  "IMPORTANT": [
+    "Do NOT add the word AESTHERA anywhere in the generated logo.",
+    "Do NOT put the woman inside a circle, oval, badge, seal, frame or any enclosing shape.",
+    "Do NOT add the existing star icon.",
+    "The woman illustration itself must function as the standalone brand mark.",
+    "The logo must be recognizable when reduced to approximately 32-40px.",
+    "Keep the design clean enough to work as a professional vector logo.",
+    "The final artwork should look like a deliberately designed luxury emblem, not a random illustration."
+  ],
+  "negative_prompt": [
+    "text",
+    "AESTHERA text",
+    "letters",
+    "wordmark",
+    "typography",
+    "circle",
+    "oval",
+    "badge",
+    "seal",
+    "label",
+    "frame",
+    "border",
+    "container",
+    "star",
+    "modern logo icon",
+    "photorealistic woman",
+    "3D render",
+    "anime",
+    "cartoon",
+    "comic style",
+    "multiple women",
+    "full body",
+    "bright colors",
+    "gold gradient",
+    "glowing effect",
+    "drop shadow",
+    "busy background",
+    "excessive ornamentation"
+  ],
+  "technical_specifications": {
+    "master_canvas": "1024x1024 px",
+    "aspect_ratio": "1:1",
+    "background": "transparent",
+    "primary_export": "SVG",
+    "secondary_export": "PNG",
+    "PNG_resolution": "1024x1024 px",
+    "color_mode": "RGB",
+    "preferred_vector_format": "SVG",
+    "scalable": true,
+    "favicon_compatibility": true,
+    "navbar_compatibility": true,
+    "print_compatibility": true
+  },
+  "scalability_tests": {
+    "navbar": {
+      "target_size": "32-40 px",
+      "requirement": "Woman must remain recognizable and visually clean."
+    },
+    "favicon": {
+      "target_size": "16-48 px",
+      "requirement": "Silhouette must remain identifiable."
+    },
+    "social_profile": {
+      "target_size": "512x512 px or larger",
+      "requirement": "Logo must remain balanced with generous negative space."
+    },
+    "large_print": {
+      "requirement": "Vector version should remain sharp at large sizes."
+    }
+  },
+  "website_usage": {
+    "current_ui": "AESTHERA wordmark currently has a star icon before the A.",
+    "change_required": "Remove the star and replace it with this woman emblem.",
+    "navbar_example": "[WOMAN LOGO] AESTHERA",
+    "logo_and_wordmark": "The emblem and AESTHERA wordmark should remain separate assets.",
+    "navbar_logo_color": "#E8E5DC",
+    "navbar_background": "dark/black"
+  },
+  "final_output": {
+    "deliverable": "standalone woman emblem only",
+    "text_included": false,
+    "background_included": false,
+    "transparent_background": true,
+    "recommended_files": [
+      "aesthera-woman-logo.svg",
+      "aesthera-woman-logo.png"
+    ]
+  }
+}

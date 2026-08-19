@@ -5,7 +5,7 @@ import confetti from 'canvas-confetti';
 export default function BookingModal({ isOpen, onClose, initialService, initialStylist }) {
   const [step, setStep] = useState(1);
   const [selectedService, setSelectedService] = useState(initialService || null);
-  const [selectedStylist, setSelectedStylist] = useState(initialStylist || 'First Available Master Stylist');
+  const [selectedStylist, setSelectedStylist] = useState(initialStylist || 'First Available Specialist');
   const [selectedDate, setSelectedDate] = useState('2026-08-25');
   const [selectedTime, setSelectedTime] = useState('11:00 AM');
   const [clientInfo, setClientInfo] = useState({
@@ -19,19 +19,19 @@ export default function BookingModal({ isOpen, onClose, initialService, initialS
   if (!isOpen) return null;
 
   const servicesList = [
-    { name: 'Aesthera Signature Dry Curl Sculpt', price: '$165', time: '90 min', category: 'Cuts' },
-    { name: 'DevaCut Precision Transformation', price: '$180', time: '105 min', category: 'Cuts' },
-    { name: 'Rëzo Curl Cut & Volume Bounce', price: '$195', time: '120 min', category: 'Cuts' },
-    { name: 'Royal Organic Steam & Scalp Detox', price: '$110', time: '60 min', category: 'Treatments' },
-    { name: 'Hand-Painted Pintura Curl Highlights', price: '$240', time: '150 min', category: 'Color' },
-    { name: 'Aesthera Bridal & Crown Updo', price: '$210', time: '90 min', category: 'Events' },
+    { name: 'Aesthera Signature Dry Curl Sculpt', time: '90 min', category: 'Cuts' },
+    { name: 'DevaCut Precision Transformation', time: '105 min', category: 'Cuts' },
+    { name: 'Rëzo Curl Cut & Volume Bounce', time: '120 min', category: 'Cuts' },
+    { name: 'Royal Organic Steam & Scalp Detox', time: '60 min', category: 'Treatments' },
+    { name: 'Hand-Painted Pintura Curl Highlights', time: '150 min', category: 'Color' },
+    { name: 'Aesthera Bridal & Crown Updo', time: '90 min', category: 'Events' },
   ];
 
   const stylistsList = [
-    { name: 'Elena Vance', title: 'Master Curl Specialist & Founder', exp: '12 yrs exp', specialty: 'DevaCut & Pintura' },
-    { name: 'Marcus Cole', title: 'Coil & Texture Architect', exp: '9 yrs exp', specialty: 'Rëzo Cut & 4C Coils' },
-    { name: 'Chloe Sterling', title: 'Wave & Curl Artisan', exp: '7 yrs exp', specialty: 'Scalp Steam Detox & Waves' },
-    { name: 'First Available Master Stylist', title: 'Matches your requested time slot', exp: 'Certified Team', specialty: 'All Texture Types' }
+    { name: 'Elena Vance', title: 'Master Curl Specialist', exp: '12 yrs exp', specialty: 'DevaCut & Pintura' },
+    { name: 'Marcus Cole', title: 'Coil & Texture Specialist', exp: '9 yrs exp', specialty: 'Rëzo Cut & 4C Coils' },
+    { name: 'Chloe Sterling', title: 'Wave & Curl Specialist', exp: '7 yrs exp', specialty: 'Scalp Steam Detox & Waves' },
+    { name: 'First Available Specialist', title: 'Matches requested time slot', exp: 'Certified Team', specialty: 'All Texture Types' }
   ];
 
   const timeSlots = ['09:30 AM', '11:00 AM', '01:30 PM', '03:00 PM', '04:30 PM', '06:00 PM'];
@@ -71,9 +71,9 @@ export default function BookingModal({ isOpen, onClose, initialService, initialS
 
           <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#5A1C22]">
             {step === 1 && "Select Your Curl Service"}
-            {step === 2 && "Choose Your Master Stylist"}
+            {step === 2 && "Choose Specialist"}
             {step === 3 && "Select Date & Time Slot"}
-            {step === 4 && "Client Curl Diagnostic"}
+            {step === 4 && "Client Curl Info"}
             {step === 5 && "Appointment Confirmed!"}
           </h2>
 
@@ -91,10 +91,10 @@ export default function BookingModal({ isOpen, onClose, initialService, initialS
           )}
         </div>
 
-        {/* STEP 1: Select Service */}
+        {/* STEP 1: Select Service (No Pricing) */}
         {step === 1 && (
           <div className="space-y-3">
-            <p className="text-xs text-[#5A1C22]/80 mb-2 font-light">Select the ritual you would like to reserve:</p>
+            <p className="text-xs text-[#5A1C22]/80 mb-2 font-light">Select the service you would like to reserve:</p>
             {servicesList.map((svc, i) => (
               <div
                 key={i}
@@ -111,7 +111,7 @@ export default function BookingModal({ isOpen, onClose, initialService, initialS
                     {svc.category} • {svc.time}
                   </div>
                 </div>
-                <div className="font-serif text-lg font-bold">{svc.price}</div>
+                {selectedService?.name === svc.name && <Check className="w-5 h-5 text-[#FBF0ED]" />}
               </div>
             ))}
           </div>
@@ -120,7 +120,7 @@ export default function BookingModal({ isOpen, onClose, initialService, initialS
         {/* STEP 2: Select Stylist */}
         {step === 2 && (
           <div className="space-y-3">
-            <p className="text-xs text-[#5A1C22]/80 mb-2 font-light">Select your preferred master curl artist:</p>
+            <p className="text-xs text-[#5A1C22]/80 mb-2 font-light">Select your preferred specialist:</p>
             {stylistsList.map((st, i) => (
               <div
                 key={i}
@@ -189,7 +189,7 @@ export default function BookingModal({ isOpen, onClose, initialService, initialS
                 <label className="text-xs text-[#5A1C22]/80 block mb-1">Full Name *</label>
                 <input
                   type="text"
-                  placeholder="e.g. Maya Lin"
+                  placeholder="Full Name"
                   value={clientInfo.name}
                   onChange={(e) => setClientInfo({ ...clientInfo, name: e.target.value })}
                   className="w-full bg-white border border-[#E8D2CC] focus:border-[#5A1C22] text-[#5A1C22] p-3.5 rounded-xl text-sm outline-none"
@@ -200,7 +200,7 @@ export default function BookingModal({ isOpen, onClose, initialService, initialS
                 <label className="text-xs text-[#5A1C22]/80 block mb-1">Phone Number *</label>
                 <input
                   type="tel"
-                  placeholder="(555) 000-0000"
+                  placeholder="Phone Number"
                   value={clientInfo.phone}
                   onChange={(e) => setClientInfo({ ...clientInfo, phone: e.target.value })}
                   className="w-full bg-white border border-[#E8D2CC] focus:border-[#5A1C22] text-[#5A1C22] p-3.5 rounded-xl text-sm outline-none"
@@ -212,7 +212,7 @@ export default function BookingModal({ isOpen, onClose, initialService, initialS
               <label className="text-xs text-[#5A1C22]/80 block mb-1">Email Address *</label>
               <input
                 type="email"
-                placeholder="maya@example.com"
+                placeholder="email@example.com"
                 value={clientInfo.email}
                 onChange={(e) => setClientInfo({ ...clientInfo, email: e.target.value })}
                 className="w-full bg-white border border-[#E8D2CC] focus:border-[#5A1C22] text-[#5A1C22] p-3.5 rounded-xl text-sm outline-none"
@@ -220,28 +220,17 @@ export default function BookingModal({ isOpen, onClose, initialService, initialS
             </div>
 
             <div>
-              <label className="text-xs text-[#5A1C22]/80 block mb-1">Estimated Curl Pattern</label>
+              <label className="text-xs text-[#5A1C22]/80 block mb-1">Curl Category</label>
               <select
                 value={clientInfo.curlType}
                 onChange={(e) => setClientInfo({ ...clientInfo, curlType: e.target.value })}
                 className="w-full bg-white border border-[#E8D2CC] focus:border-[#5A1C22] text-[#5A1C22] p-3.5 rounded-xl text-sm outline-none"
               >
-                <option>Type 2A - 2C Loose S-Waves</option>
-                <option>Type 3A - 3C Springy Ringlets</option>
-                <option>Type 4A - 4C Dense Coils</option>
-                <option>Not Sure - Need Stylist Diagnostic</option>
+                <option>Type 2A - 2C Waves</option>
+                <option>Type 3A - 3C Curls</option>
+                <option>Type 4A - 4C Coils</option>
+                <option>Not Sure - Need Diagnostic</option>
               </select>
-            </div>
-
-            <div>
-              <label className="text-xs text-[#5A1C22]/80 block mb-1">Curl History & Notes</label>
-              <textarea
-                rows={2}
-                placeholder="Any past heat damage, color treatments, or specific goals?"
-                value={clientInfo.notes}
-                onChange={(e) => setClientInfo({ ...clientInfo, notes: e.target.value })}
-                className="w-full bg-white border border-[#E8D2CC] focus:border-[#5A1C22] text-[#5A1C22] p-3 rounded-xl text-xs outline-none"
-              />
             </div>
           </div>
         )}
@@ -254,11 +243,11 @@ export default function BookingModal({ isOpen, onClose, initialService, initialS
             </div>
 
             <h3 className="font-serif text-3xl font-bold text-[#5A1C22] mb-2">
-              Your Curls Are Scheduled!
+              Appointment Scheduled!
             </h3>
 
             <p className="text-xs text-[#5A1C22]/80 max-w-md mx-auto mb-6">
-              A confirmation email and SMS reminder have been dispatched. We look forward to welcoming you to the Aesthera Studio.
+              A confirmation email has been dispatched.
             </p>
 
             <div className="bg-white p-6 rounded-2xl border border-[#E8D2CC] text-left space-y-3 max-w-md mx-auto mb-6 shadow-xl">
@@ -271,7 +260,7 @@ export default function BookingModal({ isOpen, onClose, initialService, initialS
                 <span className="text-[#5A1C22] font-semibold">{selectedService?.name || 'Aesthera Dry Sculpt'}</span>
               </div>
               <div className="flex justify-between text-xs">
-                <span className="text-[#5A1C22]/70">Stylist:</span>
+                <span className="text-[#5A1C22]/70">Specialist:</span>
                 <span className="text-[#5A1C22] font-semibold">{selectedStylist}</span>
               </div>
               <div className="flex justify-between text-xs">
@@ -306,7 +295,7 @@ export default function BookingModal({ isOpen, onClose, initialService, initialS
               disabled={step === 1 && !selectedService}
               className="flex items-center gap-2 px-7 py-3 rounded-full bg-[#5A1C22] text-[#FBF0ED] font-bold text-xs tracking-wide shadow-lg disabled:opacity-50 hover:bg-[#401317]"
             >
-              <span>{step === 4 ? 'Confirm & Book Appointment' : 'Continue'}</span>
+              <span>{step === 4 ? 'Confirm Appointment' : 'Continue'}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

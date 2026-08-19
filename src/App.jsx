@@ -24,12 +24,12 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#120e0c] text-[#f9f6f0] selection:bg-[#d4af37] selection:text-[#120e0c]">
+    <div className="relative min-h-screen bg-[#FBF0ED] text-[#5A1C22] selection:bg-[#E5B8BC] selection:text-[#5A1C22]">
       
       {/* Scroll-triggered Curl Wave Canvas Layer */}
       <WaveCanvas />
 
-      {/* Glassmorphism Top Navigation */}
+      {/* Top Navigation */}
       <Navbar onOpenBooking={() => handleOpenBooking()} />
 
       {/* Main Content Sections */}
@@ -41,30 +41,30 @@ export default function App() {
         {/* 2. About Aesthera Studio */}
         <AboutSection />
 
-        {/* 3. Interactive 3D Orbital Image Wheel (@unlumen-ui/orbital-image-wheel style) */}
+        {/* 3. Interactive 3D Orbital Image Wheel (Work of Artist) */}
         <OrbitalImageWheel
-          onSelectTransformation={(item) => handleOpenBooking({ name: item.title, price: '$165+' }, item.artist)}
+          onSelectTransformation={(item) => handleOpenBooking({ name: item.title }, item.artist)}
         />
 
-        {/* 4. Curved Work List (@unlumen-ui/list-view-icon style) */}
+        {/* 4. Curved Work List (Artist Gallery) */}
         <CurvedWorkList
-          onSelectStyle={(client) => handleOpenBooking({ name: client.service, price: '$165+' }, client.stylist)}
+          onSelectStyle={(item) => handleOpenBooking({ name: item.title })}
         />
 
-        {/* 5. Salon Menu & Services */}
+        {/* 5. Custom Curl Services (No Pricing Displayed) */}
         <ServicesSection
           onSelectService={(svc) => handleOpenBooking(svc)}
         />
 
-        {/* 6. Diagnostic Curl Pattern Guide */}
+        {/* 6. Diagnostic Curl Pattern Reference (2A to 4C) */}
         <CurlGuideSection
           onOpenBooking={() => handleOpenBooking()}
         />
 
-        {/* 7. Circular Instagram Reels Deck */}
+        {/* 7. Official Instagram Reels Deck */}
         <InstaReelsCurved />
 
-        {/* 8. Verified Reviews & Testimonials */}
+        {/* 8. Verified Testimonials */}
         <TestimonialsSection />
 
       </main>
@@ -72,7 +72,7 @@ export default function App() {
       {/* Footer */}
       <Footer onOpenBooking={() => handleOpenBooking()} />
 
-      {/* Multi-step Booking Modal */}
+      {/* Multi-step Booking Modal (No Pricing Displayed) */}
       <BookingModal
         isOpen={bookingOpen}
         onClose={() => setBookingOpen(false)}

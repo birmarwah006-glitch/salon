@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Calendar, Sparkles, Instagram } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 export default function Navbar({ onOpenBooking }) {
   const [scrolled, setScrolled] = useState(false);
@@ -15,10 +15,10 @@ export default function Navbar({ onOpenBooking }) {
 
   const navLinks = [
     { name: 'About Us', href: '#about' },
-    { name: 'Artist Work (3D)', href: '#orbital-work' },
+    { name: 'Work of Artist', href: '#orbital-work' },
     { name: 'Curved Showcase', href: '#curved-showcase' },
-    { name: 'Services & Menu', href: '#services' },
-    { name: 'Curl Guide', href: '#curl-guide' },
+    { name: 'Custom Curl Services', href: '#services' },
+    { name: 'Curl Types Guide', href: '#curl-guide' },
     { name: 'Studio Reels', href: '#reels' },
   ];
 
@@ -31,17 +31,32 @@ export default function Navbar({ onOpenBooking }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           
-          {/* Brand Logo matching reference screenshot */}
+          {/* Woman Emblem & AESTHERA Wordmark (No Star Icon) */}
           <a href="#" className="flex items-center gap-3 group">
-            <div className="w-8 h-8 rounded-full border border-white/40 flex items-center justify-center text-white">
-              <Sparkles className="w-4 h-4" />
+            <div className="w-9 h-9 flex items-center justify-center">
+              <img
+                src="/assets/logo/aesthera-woman-logo.svg"
+                alt="AESTHERA Emblem"
+                className="w-full h-full object-contain"
+                onError={(e) => {
+                  // Fallback visual container if logo asset is pending upload
+                  e.currentTarget.style.display = 'none';
+                  if (e.currentTarget.nextSibling) {
+                    e.currentTarget.nextSibling.style.display = 'flex';
+                  }
+                }}
+              />
+              <div className="w-9 h-9 rounded-full border border-[#E8E5DC]/40 text-[#E8E5DC] hidden items-center justify-center text-[10px] font-serif uppercase tracking-tighter">
+                Logo
+              </div>
             </div>
-            <span className="font-serif text-xl sm:text-2xl font-light tracking-wide text-white group-hover:opacity-80 transition-opacity">
-              Aesthera
+
+            <span className="font-serif text-xl sm:text-2xl font-light tracking-widest text-[#E8E5DC] group-hover:opacity-90 transition-opacity">
+              AESTHERA
             </span>
           </a>
 
-          {/* Desktop Links */}
+          {/* Desktop Nav Links */}
           <nav className="hidden lg:flex items-center gap-8">
             {navLinks.map((link) => (
               <a
@@ -54,7 +69,7 @@ export default function Navbar({ onOpenBooking }) {
             ))}
           </nav>
 
-          {/* Action Buttons */}
+          {/* Actions */}
           <div className="hidden sm:flex items-center gap-4">
             <button
               onClick={onOpenBooking}

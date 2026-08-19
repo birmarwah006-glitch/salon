@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sparkles, MapPin, Phone, Mail, Instagram, Clock, ArrowRight, Check } from 'lucide-react';
+import { MapPin, Phone, Mail, Instagram, Clock, ArrowRight, Check } from 'lucide-react';
 
 export default function Footer({ onOpenBooking }) {
   const [email, setEmail] = useState('');
@@ -21,11 +21,25 @@ export default function Footer({ onOpenBooking }) {
           
           <div className="lg:col-span-4 space-y-6">
             <a href="#" className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full border border-white/40 flex items-center justify-center">
-                <Sparkles className="w-5 h-5 text-white" />
+              <div className="w-10 h-10 flex items-center justify-center">
+                <img
+                  src="/assets/logo/aesthera-woman-logo.svg"
+                  alt="AESTHERA Emblem"
+                  className="w-full h-full object-contain"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                    if (e.currentTarget.nextSibling) {
+                      e.currentTarget.nextSibling.style.display = 'flex';
+                    }
+                  }}
+                />
+                <div className="w-9 h-9 rounded-full border border-[#E8E5DC]/40 text-[#E8E5DC] hidden items-center justify-center text-[10px] font-serif uppercase">
+                  Logo
+                </div>
               </div>
-              <span className="font-serif text-2xl font-light tracking-wider text-white">
-                Aesthera
+
+              <span className="font-serif text-2xl font-light tracking-widest text-[#E8E5DC]">
+                AESTHERA
               </span>
             </a>
 
@@ -35,7 +49,7 @@ export default function Footer({ onOpenBooking }) {
 
             <div className="flex items-center gap-3">
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com"
                 target="_blank"
                 rel="noreferrer"
                 className="p-2.5 rounded-full bg-white/10 border border-white/20 text-white hover:bg-white hover:text-[#5A1C22] transition-colors"
@@ -60,12 +74,12 @@ export default function Footer({ onOpenBooking }) {
             <div className="space-y-3 text-xs text-white/80">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#E5B8BC] shrink-0 mt-0.5" />
-                <span>742 Curl Sanctuary Way, Suite 400<br />SoHo Fashion District, New York, NY 10012</span>
+                <span>[NEW ADDRESS]</span>
               </div>
 
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#E5B8BC] shrink-0" />
-                <span>(212) 555-CURL (2875)</span>
+                <span>[NEW PHONE NUMBER]</span>
               </div>
 
               <div className="flex items-center gap-2.5">
@@ -122,7 +136,7 @@ export default function Footer({ onOpenBooking }) {
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-white/70 gap-4">
           <div>
-            © {new Date().getFullYear()} Aesthera Curly Hair Studio. All Rights Reserved.
+            © {new Date().getFullYear()} AESTHERA. All Rights Reserved.
           </div>
 
           <div className="flex items-center gap-6">
