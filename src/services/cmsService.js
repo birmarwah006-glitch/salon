@@ -265,13 +265,20 @@ export const getCMSData = async () => {
   try {
     const res = await fetch(API_URL);
     if (res.ok) {
-      const data = await res.json();
+      const text = await res.text();
+      let data;
+      try {
+        data = JSON.parse(text);
+      } catch (err) {
+        console.warn('API returned non-JSON:', text);
+        throw new Error('API returned invalid JSON');
+      }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
       notifyListeners(data);
       return data;
     }
   } catch (e) {
-    // API offline, fallback to local storage
+    // API offline or error, fallback to local storage
   }
 
   const cached = localStorage.getItem(STORAGE_KEY);

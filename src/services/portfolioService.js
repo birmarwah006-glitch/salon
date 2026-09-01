@@ -56,13 +56,20 @@ export const getPortfolioItems = async () => {
   try {
     const res = await fetch(API_URL);
     if (res.ok) {
-      const data = await res.json();
+      const text = await res.text();
+      let data;
+      try {
+        data = JSON.parse(text);
+      } catch (err) {
+        console.warn('API returned non-JSON:', text);
+        throw new Error('API returned invalid JSON');
+      }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
       notifyListeners(data);
       return data;
     }
   } catch (e) {
-    console.warn('CMS API offline, loading from local cache:', e);
+    console.warn('CMS API offline or error, loading from local cache:', e);
   }
 
   // Fallback to localStorage or default seed
