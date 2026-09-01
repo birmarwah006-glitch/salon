@@ -1,17 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Scissors, Droplets, Sparkles, Clock, Check, ArrowRight, HeartHandshake } from 'lucide-react';
+import { getCMSData, subscribeCMS, getWhatsAppBookingLink } from '../services/cmsService';
 
-export default function ServicesSection({ onSelectService }) {
+export default function ServicesSection() {
   const [activeCategory, setActiveCategory] = useState('cuts');
-
-  const categories = [
-    { id: 'cuts', label: 'Signature Curl Cuts', icon: Scissors },
-    { id: 'treatments', label: 'Hydration & Scalp Detox', icon: Droplets },
-    { id: 'color', label: 'Pintura & Curl Color', icon: Sparkles },
-    { id: 'event', label: 'Bridal & Event Styling', icon: HeartHandshake },
-  ];
-
-  const servicesData = {
+  const [servicesData, setServicesData] = useState({
     cuts: [
       {
         id: 'cut-1',
@@ -30,15 +23,6 @@ export default function ServicesSection({ onSelectService }) {
         curlTypes: 'Types 3A to 3C',
         description: 'Certified DevaCut technique designed for optimal volume, weight removal, and ringlet spring. Includes customized curl coaching.',
         includes: ['Deva Dry Sculpting', 'No-Poo Cleansing Ritual', 'Curl Definition Lesson']
-      },
-      {
-        id: 'cut-3',
-        title: 'Rëzo Curl Cut & Bounce',
-        duration: '120 min',
-        popular: false,
-        curlTypes: 'Types 3C to 4C',
-        description: 'Specialized Rëzo dry-cut technique focusing on creating symmetry and 360-degree volume without reducing hair length.',
-        includes: ['Rëzo Volume Sculpting', 'Deep Steam Moisture Surge', 'Finger-Coiling Finish']
       }
     ],
     treatments: [
@@ -50,15 +34,6 @@ export default function ServicesSection({ onSelectService }) {
         curlTypes: 'All Textures & Scalp Types',
         description: 'Deep cleansing apple cider vinegar scrub with warm micro-mist steam therapy to unclog follicles, remove product build-up, and stimulate growth.',
         includes: ['Exfoliating Scalp Scrub', 'Warm Botanical Steam', 'Cooling Peppermint Massage']
-      },
-      {
-        id: 'treat-2',
-        title: 'Protein-Moisture Balance Surge',
-        duration: '45 min',
-        popular: false,
-        curlTypes: 'High Porosity / Damaged Curls',
-        description: 'Targeted vegan keratin and amino acid mask designed to repair heat/color damage and elasticity in brittle curls.',
-        includes: ['Porosity Analysis', 'Amino Acid Restorative Mask', 'Cold Rinse Sealant']
       }
     ],
     color: [
@@ -70,15 +45,6 @@ export default function ServicesSection({ onSelectService }) {
         curlTypes: 'Types 2B to 4A',
         description: 'Hand-painted color technique placed precisely where light hits your curls. Ammonia-free formulas keep your curl pattern completely intact.',
         includes: ['Custom Color Placement', 'Ammonia-Free Lightener', 'Bonding Moisture Gloss']
-      },
-      {
-        id: 'col-2',
-        title: 'Botanical Curl Gloss & Shine Glaze',
-        duration: '45 min',
-        popular: false,
-        curlTypes: 'All Textures',
-        description: 'Transparent or tinted conditioning shine treatment that smooths the hair cuticle, eliminates frizz, and enhances color vibrancy.',
-        includes: ['High-Shine Glaze', 'Deep Hydration Seal', 'Diffuser Style']
       }
     ],
     event: [
@@ -92,6 +58,49 @@ export default function ServicesSection({ onSelectService }) {
         includes: ['Trial Run Option', 'Curl Pinning & Veil Setting', '24hr Hold Moisture Spray']
       }
     ]
+  });
+
+  const categories = [
+    { id: 'cuts', label: 'Signature Curl Cuts', icon: Scissors },
+    { id: 'treatments', label: 'Hydration & Scalp Detox', icon: Droplets },
+    { id: 'color', label: 'Pintura & Curl Color', icon: Sparkles },
+    { id: 'event', label: 'Bridal & Event Styling', icon: HeartHandshake },
+  ];
+
+  useEffect(() => {
+    let isMounted = true;
+    getCMSData().then(data => {
+      if (isMounted && data.services?.length > 0) {
+        groupServices(data.services);
+      }
+    });
+
+    const unsub = subscribeCMS(data => {
+      if (isMounted && data.services?.length > 0) {
+        groupServices(data.services);
+      }
+    });
+
+    return () => {
+      isMounted = false;
+      unsub();
+    };
+  }, []);
+
+  const groupServices = (allServices) => {
+    const enabled = allServices.filter(s => s.enabled !== false);
+    const grouped = { cuts: [], treatments: [], color: [], event: [] };
+    enabled.forEach(svc => {
+      const cat = svc.category || 'cuts';
+      if (!grouped[cat]) grouped[cat] = [];
+      grouped[cat].push(svc);
+    });
+    setServicesData(grouped);
+  };
+
+  const handleReserveService = (service) => {
+    const msg = `Hi AESTHERA, I would like to reserve the service: ${service.title}`;
+    window.open(getWhatsAppBookingLink(msg), '_blank');
   };
 
   const currentServices = servicesData[activeCategory] || [];
@@ -174,25 +183,27 @@ export default function ServicesSection({ onSelectService }) {
                   {service.description}
                 </p>
 
-                <div className="space-y-2 mb-8 border-t border-[#E8D2CC] pt-4">
-                  {service.includes.map((inc, i) => (
-                    <div key={i} className="flex items-center gap-2 text-xs text-[#5A1C22]/90">
-                      <Check className="w-3.5 h-3.5 text-[#5A1C22] shrink-0" />
-                      <span>{inc}</span>
-                    </div>
-                  ))}
-                </div>
+                {service.includes?.length > 0 && (
+                  <div className="space-y-2 mb-8 border-t border-[#E8D2CC] pt-4">
+                    {service.includes.map((inc, i) => (
+                      <div key={i} className="flex items-center gap-2 text-xs text-[#5A1C22]/90">
+                        <Check className="w-3.5 h-3.5 text-[#5A1C22] shrink-0" />
+                        <span>{inc}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <button
-                onClick={() => onSelectService && onSelectService(service)}
+                onClick={() => handleReserveService(service)}
                 className={`w-full py-3.5 rounded-full font-bold text-xs tracking-wide flex items-center justify-center gap-2 transition-all ${
                   service.popular
                     ? 'bg-[#E5B8BC] text-[#5A1C22] hover:bg-[#DAA4AA] shadow-md'
                     : 'bg-[#5A1C22] text-[#FBF0ED] hover:bg-[#401317]'
                 }`}
               >
-                <span>Reserve Service</span>
+                <span>Reserve on WhatsApp</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 

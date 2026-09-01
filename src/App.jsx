@@ -9,42 +9,45 @@ import ServicesSection from './components/ServicesSection';
 import CurlGuideSection from './components/CurlGuideSection';
 import InstaReelsCurved from './components/InstaReelsCurved';
 import TestimonialsSection from './components/TestimonialsSection';
-import BookingModal from './components/BookingModal';
 import AdminDashboard from './components/AdminDashboard';
 import Footer from './components/Footer';
 
 export default function App() {
-  const [bookingOpen, setBookingOpen] = useState(false);
   const [adminOpen, setAdminOpen] = useState(false);
-  const [selectedService, setSelectedService] = useState(null);
-  const [selectedStylist, setSelectedStylist] = useState('');
 
-  // Handle URL hash or path for /admin or #admin
+  // Monitor route for /admin, /admin-cms, /cms or #admin
   useEffect(() => {
-    const checkHash = () => {
-      if (window.location.hash === '#admin' || window.location.pathname === '/admin') {
+    const checkRoute = () => {
+      const path = window.location.pathname.toLowerCase();
+      const hash = window.location.hash.toLowerCase();
+      
+      if (
+        path === '/admin' || 
+        path === '/admin-cms' || 
+        path === '/cms' || 
+        hash === '#admin' || 
+        hash === '#cms' || 
+        hash === '#admin-cms'
+      ) {
         setAdminOpen(true);
       }
     };
-    checkHash();
-    window.addEventListener('hashchange', checkHash);
-    return () => window.removeEventListener('hashchange', checkHash);
+
+    checkRoute();
+    window.addEventListener('hashchange', checkRoute);
+    window.addEventListener('popstate', checkRoute);
+    return () => {
+      window.removeEventListener('hashchange', checkRoute);
+      window.removeEventListener('popstate', checkRoute);
+    };
   }, []);
 
-  const handleOpenBooking = (service = null, stylist = '') => {
-    setSelectedService(service);
-    if (stylist) setSelectedStylist(stylist);
-    setBookingOpen(true);
-  };
-
-  const handleOpenAdmin = () => {
-    window.location.hash = 'admin';
-    setAdminOpen(true);
-  };
-
   const handleCloseAdmin = () => {
-    if (window.location.hash === '#admin') {
+    if (window.location.hash.includes('admin') || window.location.hash.includes('cms')) {
       window.location.hash = '';
+    }
+    if (window.location.pathname !== '/') {
+      window.history.pushState({}, '', '/');
     }
     setAdminOpen(false);
   };
@@ -55,42 +58,31 @@ export default function App() {
       {/* Scroll-triggered Curl Wave Canvas Layer */}
       <WaveCanvas />
 
-      {/* Top Navigation Header */}
-      <Navbar 
-        onOpenBooking={() => handleOpenBooking()} 
-        onOpenAdmin={handleOpenAdmin}
-      />
+      {/* Top Navigation Header (Pure Public Navigation - No Admin Button) */}
+      <Navbar />
 
-      {/* Main Content Sections */}
+      {/* Main Public Content Sections */}
       <main className="relative z-10">
         
-        {/* 1. Luxury Hero Section */}
-        <Hero onOpenBooking={() => handleOpenBooking()} />
+        {/* 1. Luxury Hero Section (CMS Managed) */}
+        <Hero />
 
         {/* 2. About Aesthera Studio */}
         <AboutSection />
 
         {/* 3. DYNAMIC CMS-POWERED 3D Orbital Image Wheel (Work of Artist) */}
-        <OrbitalImageWheel
-          onSelectTransformation={(item) => handleOpenBooking({ name: item.title }, item.artist)}
-        />
+        <OrbitalImageWheel />
 
-        {/* 4. Curved Work List (Artist Gallery) */}
-        <CurvedWorkList
-          onSelectStyle={(item) => handleOpenBooking({ name: item.title })}
-        />
+        {/* 4. Curved Before & After Showcase (CMS Managed) */}
+        <CurvedWorkList />
 
-        {/* 5. Custom Curl Services (No Pricing Displayed) */}
-        <ServicesSection
-          onSelectService={(svc) => handleOpenBooking(svc)}
-        />
+        {/* 5. Custom Curl Services (CMS Managed & WhatsApp Connected) */}
+        <ServicesSection />
 
         {/* 6. Diagnostic Curl Pattern Reference (2A to 4C) */}
-        <CurlGuideSection
-          onOpenBooking={() => handleOpenBooking()}
-        />
+        <CurlGuideSection />
 
-        {/* 7. Official Instagram Reels Deck */}
+        {/* 7. Official Instagram Reels Deck (CMS Managed) */}
         <InstaReelsCurved />
 
         {/* 8. Verified Testimonials */}
@@ -99,17 +91,9 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <Footer onOpenBooking={() => handleOpenBooking()} />
+      <Footer />
 
-      {/* Multi-step Booking Modal */}
-      <BookingModal
-        isOpen={bookingOpen}
-        onClose={() => setBookingOpen(false)}
-        initialService={selectedService}
-        initialStylist={selectedStylist}
-      />
-
-      {/* Admin Dashboard CMS Modal / Screen */}
+      {/* Protected Admin CMS Portal */}
       {adminOpen && (
         <AdminDashboard onClose={handleCloseAdmin} />
       )}

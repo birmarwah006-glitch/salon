@@ -1,43 +1,79 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { getCMSData, subscribeCMS, getWhatsAppBookingLink } from '../services/cmsService';
 
-export default function Hero({ onOpenBooking }) {
+export default function Hero() {
+  const [heroData, setHeroData] = useState({
+    heading: "Luxurious\nHair Salon",
+    description: "Discover the art of natural curls and custom dry sculpting at AESTHERA. Our premium curl treatments offer volume, hydration, and definition that blend flawlessly with your natural texture.",
+    image: "/assets/artist/artist-reference-01.png",
+    fallbackImage: "/aesthera_trio_curls.png",
+    ctaText: "Book Session",
+    whatsappMessage: "Hi AESTHERA, I would like to book a salon session."
+  });
+
+  useEffect(() => {
+    let isMounted = true;
+    getCMSData().then(data => {
+      if (isMounted && data.hero) {
+        setHeroData(prev => ({ ...prev, ...data.hero }));
+      }
+    });
+
+    const unsub = subscribeCMS(data => {
+      if (isMounted && data.hero) {
+        setHeroData(prev => ({ ...prev, ...data.hero }));
+      }
+    });
+
+    return () => {
+      isMounted = false;
+      unsub();
+    };
+  }, []);
+
+  const handleWhatsAppBooking = () => {
+    const link = getWhatsAppBookingLink(heroData.whatsappMessage);
+    window.open(link, '_blank');
+  };
+
   return (
     <section className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-[#5A1C22]">
       
-      {/* Full Bleed Background Photo - Referenced from artist assets */}
+      {/* Full Bleed Background Photo - CMS Managed */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/assets/artist/artist-reference-01.png"
-          alt="Aesthera Hair Salon Artist Reference"
-          className="w-full h-full object-cover object-center transform scale-105"
+          src={heroData.image || "/assets/artist/artist-reference-01.png"}
+          alt="Aesthera Hair Salon Hero"
+          className="w-full h-full object-cover object-center transform scale-105 transition-all duration-700"
           onError={(e) => {
-            // Fallback if asset file is pending upload
-            e.currentTarget.src = "/aesthera_trio_curls.png";
+            if (heroData.fallbackImage) {
+              e.currentTarget.src = heroData.fallbackImage;
+            }
           }}
         />
-        {/* Soft Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-transparent" />
+        {/* Soft Dark Gradient Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-transparent" />
       </div>
 
       {/* Hero Content Overlay */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-36 sm:pt-44 pb-20 w-full flex-grow flex flex-col justify-center items-start text-left">
         
         <div className="max-w-2xl">
-          <h1 className="font-serif text-5xl sm:text-7xl lg:text-8xl font-normal text-white tracking-tight leading-[1.05] mb-6">
-            Luxurious <br />
-            Hair Salon
+          <h1 className="font-serif text-5xl sm:text-7xl lg:text-8xl font-normal text-white tracking-tight leading-[1.05] mb-6 whitespace-pre-line">
+            {heroData.heading || "Luxurious\nHair Salon"}
           </h1>
 
           <p className="text-base sm:text-xl text-white/90 font-light leading-relaxed mb-8 max-w-xl">
-            Discover the art of natural curls and custom dry sculpting at <strong className="font-semibold text-white">AESTHERA</strong>. Our premium curl treatments offer volume, hydration, and definition that blend flawlessly with your natural texture.
+            {heroData.description || "Discover the art of natural curls and custom dry sculpting at AESTHERA."}
           </p>
 
           <div className="flex flex-wrap items-center gap-4">
+            {/* WhatsApp Booking CTA - Design 100% Intact */}
             <button
-              onClick={onOpenBooking}
+              onClick={handleWhatsAppBooking}
               className="px-8 py-3.5 rounded-full bg-[#E5B8BC] hover:bg-[#DAA4AA] text-[#5A1C22] font-semibold text-sm tracking-wide shadow-2xl transition-all duration-300 hover:scale-105"
             >
-              Explore
+              {heroData.ctaText || "Book Session"}
             </button>
 
             <a

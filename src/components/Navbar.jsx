@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Sliders } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
+import { getWhatsAppBookingLink } from '../services/cmsService';
 
-export default function Navbar({ onOpenBooking, onOpenAdmin }) {
+export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -22,6 +23,10 @@ export default function Navbar({ onOpenBooking, onOpenAdmin }) {
     { name: 'Studio Reels', href: '#reels' },
   ];
 
+  const handleBookSession = () => {
+    window.open(getWhatsAppBookingLink("Hi AESTHERA, I would like to book a salon session."), '_blank');
+  };
+
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
       scrolled 
@@ -31,7 +36,7 @@ export default function Navbar({ onOpenBooking, onOpenAdmin }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           
-          {/* Woman Emblem & AESTHERA Wordmark (No Star Icon) */}
+          {/* Woman Emblem & AESTHERA Wordmark */}
           <a href="#" className="flex items-center gap-3 group">
             <div className="w-9 h-9 flex items-center justify-center">
               <img
@@ -68,20 +73,11 @@ export default function Navbar({ onOpenBooking, onOpenAdmin }) {
             ))}
           </nav>
 
-          {/* Actions */}
+          {/* Public WhatsApp Booking CTA Button - Design 100% Intact */}
           <div className="hidden sm:flex items-center gap-3">
             <button
-              onClick={onOpenAdmin}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-[#E5B8BC] border border-white/20 font-medium text-xs transition-all"
-              title="Open Portfolio CMS Admin"
-            >
-              <Sliders className="w-3.5 h-3.5" />
-              <span>Admin CMS</span>
-            </button>
-
-            <button
-              onClick={onOpenBooking}
-              className="px-5 py-2 rounded-full bg-[#E5B8BC] hover:bg-[#DAA4AA] text-[#5A1C22] font-semibold text-xs tracking-wider uppercase transition-all shadow-md"
+              onClick={handleBookSession}
+              className="px-6 py-2 rounded-full bg-[#E5B8BC] hover:bg-[#DAA4AA] text-[#5A1C22] font-semibold text-xs tracking-wider uppercase transition-all shadow-md"
             >
               Book Session
             </button>
@@ -90,15 +86,8 @@ export default function Navbar({ onOpenBooking, onOpenAdmin }) {
           {/* Mobile Toggle */}
           <div className="flex sm:hidden items-center gap-2">
             <button
-              onClick={onOpenAdmin}
-              className="p-1.5 rounded-full bg-white/10 text-[#E5B8BC]"
-              title="Admin CMS"
-            >
-              <Sliders className="w-4 h-4" />
-            </button>
-            <button
-              onClick={onOpenBooking}
-              className="px-3 py-1 rounded-full bg-[#E5B8BC] text-[#5A1C22] font-bold text-xs"
+              onClick={handleBookSession}
+              className="px-4 py-1.5 rounded-full bg-[#E5B8BC] text-[#5A1C22] font-bold text-xs"
             >
               Book
             </button>
@@ -112,7 +101,7 @@ export default function Navbar({ onOpenBooking, onOpenAdmin }) {
 
         </div>
 
-        {/* Dropdown Menu */}
+        {/* Mobile Dropdown Menu (Clean Public Navigation - No Admin Button) */}
         {mobileMenuOpen && (
           <div className="mt-4 rounded-2xl bg-[#5A1C22] text-[#FBF0ED] p-6 shadow-2xl border border-white/20 animate-in fade-in duration-200">
             <div className="flex flex-col gap-4">
@@ -126,24 +115,15 @@ export default function Navbar({ onOpenBooking, onOpenAdmin }) {
                   {link.name}
                 </a>
               ))}
-              <div className="flex flex-col gap-2 pt-2">
+              <div className="pt-2">
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
-                    onOpenAdmin();
+                    handleBookSession();
                   }}
-                  className="w-full py-2.5 rounded-full bg-white/10 text-[#E5B8BC] border border-white/20 font-bold text-xs uppercase"
+                  className="w-full py-3 rounded-full bg-[#E5B8BC] text-[#5A1C22] font-bold text-xs uppercase shadow-md"
                 >
-                  Admin CMS Dashboard
-                </button>
-                <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    onOpenBooking();
-                  }}
-                  className="w-full py-3 rounded-full bg-[#E5B8BC] text-[#5A1C22] font-bold text-xs uppercase"
-                >
-                  Book Appointment
+                  Book Session on WhatsApp
                 </button>
               </div>
             </div>

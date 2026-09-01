@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { HelpCircle, CheckCircle, Sparkles, ArrowRight } from 'lucide-react';
+import { HelpCircle, CheckCircle, ArrowRight } from 'lucide-react';
+import { getWhatsAppBookingLink } from '../services/cmsService';
 
-export default function CurlGuideSection({ onOpenBooking }) {
+export default function CurlGuideSection() {
   const [selectedType, setSelectedType] = useState('3b');
 
   const curlCategories = [
@@ -72,6 +73,11 @@ export default function CurlGuideSection({ onOpenBooking }) {
 
   const current = curlCategories.find(t => t.id === selectedType) || curlCategories[4];
 
+  const handleBookConsultation = () => {
+    const msg = `Hi AESTHERA, I would like to book a curl consultation for ${current.type} (${current.title}).`;
+    window.open(getWhatsAppBookingLink(msg), '_blank');
+  };
+
   return (
     <section id="curl-guide" className="py-24 relative overflow-hidden bg-[#FBF0ED] text-[#5A1C22]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -123,7 +129,6 @@ export default function CurlGuideSection({ onOpenBooking }) {
                   alt={current.type}
                   className="w-full h-full object-cover"
                   onError={(e) => {
-                    // Fallback representation if image is pending upload
                     e.currentTarget.src = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80";
                   }}
                 />
@@ -152,10 +157,10 @@ export default function CurlGuideSection({ onOpenBooking }) {
               </div>
 
               <button
-                onClick={onOpenBooking}
+                onClick={handleBookConsultation}
                 className="self-start px-6 py-2.5 rounded-full bg-[#E5B8BC] hover:bg-[#DAA4AA] text-[#5A1C22] font-bold text-xs tracking-wide transition-all shadow-md flex items-center gap-2"
               >
-                <span>Book Consultation For {current.type}</span>
+                <span>Book Consultation For {current.type} on WhatsApp</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
 

@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { MapPin, Phone, Mail, Instagram, Clock, ArrowRight, Check } from 'lucide-react';
+import { getWhatsAppBookingLink } from '../services/cmsService';
 
-export default function Footer({ onOpenBooking }) {
+export default function Footer() {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
@@ -11,6 +12,10 @@ export default function Footer({ onOpenBooking }) {
       setSubscribed(true);
       setEmail('');
     }
+  };
+
+  const handleBookVisit = () => {
+    window.open(getWhatsAppBookingLink("Hi AESTHERA, I would like to book a salon visit."), '_blank');
   };
 
   return (
@@ -58,8 +63,8 @@ export default function Footer({ onOpenBooking }) {
                 <Instagram className="w-4 h-4" />
               </a>
               <button
-                onClick={onOpenBooking}
-                className="px-5 py-2 rounded-full bg-[#E5B8BC] text-[#5A1C22] font-bold text-xs"
+                onClick={handleBookVisit}
+                className="px-5 py-2 rounded-full bg-[#E5B8BC] text-[#5A1C22] font-bold text-xs shadow-md hover:bg-[#DAA4AA] transition-colors"
               >
                 Book Visit
               </button>
@@ -79,7 +84,14 @@ export default function Footer({ onOpenBooking }) {
 
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#E5B8BC] shrink-0" />
-                <span>[NEW PHONE NUMBER]</span>
+                <a 
+                  href={getWhatsAppBookingLink("Hi AESTHERA, contacting from website footer.")}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:underline text-[#E5B8BC] font-mono font-semibold"
+                >
+                  +91 80803 42237 (WhatsApp)
+                </a>
               </div>
 
               <div className="flex items-center gap-2.5">
