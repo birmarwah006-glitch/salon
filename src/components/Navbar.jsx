@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Sliders } from 'lucide-react';
 
-export default function Navbar({ onOpenBooking }) {
+export default function Navbar({ onOpenBooking, onOpenAdmin }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -39,7 +39,6 @@ export default function Navbar({ onOpenBooking }) {
                 alt="AESTHERA Emblem"
                 className="w-full h-full object-contain"
                 onError={(e) => {
-                  // Fallback visual container if logo asset is pending upload
                   e.currentTarget.style.display = 'none';
                   if (e.currentTarget.nextSibling) {
                     e.currentTarget.nextSibling.style.display = 'flex';
@@ -57,12 +56,12 @@ export default function Navbar({ onOpenBooking }) {
           </a>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-7">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="text-sm font-light text-white/90 hover:text-white transition-colors relative py-1 hover:underline underline-offset-8"
+                className="text-xs font-light text-white/90 hover:text-white transition-colors relative py-1 hover:underline underline-offset-8"
               >
                 {link.name}
               </a>
@@ -70,35 +69,44 @@ export default function Navbar({ onOpenBooking }) {
           </nav>
 
           {/* Actions */}
-          <div className="hidden sm:flex items-center gap-4">
+          <div className="hidden sm:flex items-center gap-3">
+            <button
+              onClick={onOpenAdmin}
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-[#E5B8BC] border border-white/20 font-medium text-xs transition-all"
+              title="Open Portfolio CMS Admin"
+            >
+              <Sliders className="w-3.5 h-3.5" />
+              <span>Admin CMS</span>
+            </button>
+
             <button
               onClick={onOpenBooking}
-              className="px-6 py-2 rounded-full bg-[#E5B8BC] hover:bg-[#DAA4AA] text-[#5A1C22] font-semibold text-xs tracking-wider uppercase transition-all shadow-md"
+              className="px-5 py-2 rounded-full bg-[#E5B8BC] hover:bg-[#DAA4AA] text-[#5A1C22] font-semibold text-xs tracking-wider uppercase transition-all shadow-md"
             >
               Book Session
-            </button>
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-white hover:opacity-80"
-              title="Toggle Menu"
-            >
-              <Menu className="w-6 h-6" />
             </button>
           </div>
 
           {/* Mobile Toggle */}
-          <div className="flex sm:hidden items-center gap-3">
+          <div className="flex sm:hidden items-center gap-2">
+            <button
+              onClick={onOpenAdmin}
+              className="p-1.5 rounded-full bg-white/10 text-[#E5B8BC]"
+              title="Admin CMS"
+            >
+              <Sliders className="w-4 h-4" />
+            </button>
             <button
               onClick={onOpenBooking}
-              className="px-4 py-1.5 rounded-full bg-[#E5B8BC] text-[#5A1C22] font-bold text-xs"
+              className="px-3 py-1 rounded-full bg-[#E5B8BC] text-[#5A1C22] font-bold text-xs"
             >
               Book
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-white"
+              className="p-1.5 text-white"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
 
@@ -118,15 +126,26 @@ export default function Navbar({ onOpenBooking }) {
                   {link.name}
                 </a>
               ))}
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenBooking();
-                }}
-                className="w-full py-3 rounded-full bg-[#E5B8BC] text-[#5A1C22] font-bold text-xs uppercase"
-              >
-                Book Your Appointment
-              </button>
+              <div className="flex flex-col gap-2 pt-2">
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenAdmin();
+                  }}
+                  className="w-full py-2.5 rounded-full bg-white/10 text-[#E5B8BC] border border-white/20 font-bold text-xs uppercase"
+                >
+                  Admin CMS Dashboard
+                </button>
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenBooking();
+                  }}
+                  className="w-full py-3 rounded-full bg-[#E5B8BC] text-[#5A1C22] font-bold text-xs uppercase"
+                >
+                  Book Appointment
+                </button>
+              </div>
             </div>
           </div>
         )}

@@ -1,51 +1,58 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Sparkles, RotateCw, ZoomIn, X } from 'lucide-react';
+import { Sparkles, RotateCw, ZoomIn, X, EyeOff } from 'lucide-react';
+import { getPortfolioItems, subscribePortfolio } from '../services/portfolioService';
 
 export default function OrbitalImageWheel({ onSelectTransformation }) {
   const [rotationAngle, setRotationAngle] = useState(0);
   const [isAutoSpin, setIsAutoSpin] = useState(true);
   const [selectedItem, setSelectedItem] = useState(null);
   const [isDragging, setIsDragging] = useState(false);
+  const [portfolioItems, setPortfolioItems] = useState([]);
+  const [loading, setLoading] = useState(true);
   const startXRef = useRef(0);
   const currentAngleRef = useRef(0);
 
-  // Real Artist Reference Images
-  const artistWorkItems = [
-    {
-      id: 1,
-      title: "Artist Work Reference 01",
-      image: "/assets/artist/artist-reference-01.png",
-      fallbackImage: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      id: 2,
-      title: "Artist Work Reference 02",
-      image: "/assets/artist/artist-reference-02.png",
-      fallbackImage: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      id: 3,
-      title: "Artist Work Reference 03",
-      image: "/assets/artist/artist-reference-03.png",
-      fallbackImage: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      id: 4,
-      title: "Artist Work Reference 04",
-      image: "/assets/artist/artist-reference-04.png",
-      fallbackImage: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80"
-    }
-  ];
-
+  // Fetch portfolio items on mount & subscribe to CMS updates
   useEffect(() => {
-    if (!isAutoSpin || isDragging) return;
+    let isMounted = true;
+    const fetchItems = async () => {
+      const items = await getPortfolioItems();
+      if (isMounted) {
+        setPortfolioItems(items);
+        setLoading(false);
+      }
+    };
+
+    fetchItems();
+
+    const unsubscribe = subscribePortfolio((newItems) => {
+      if (isMounted) {
+        setPortfolioItems(newItems);
+      }
+    });
+
+    return () => {
+      isMounted = false;
+      unsubscribe();
+    };
+  }, []);
+
+  // Filter ONLY enabled items
+  const enabledItems = portfolioItems
+    .filter(item => item.enabled !== false)
+    .sort((a, b) => (a.order || 0) - (b.order || 0));
+
+  // Auto Rotation loop
+  useEffect(() => {
+    if (!isAutoSpin || isDragging || enabledItems.length === 0) return;
     const interval = setInterval(() => {
       setRotationAngle(prev => (prev + 0.3) % 360);
     }, 30);
     return () => clearInterval(interval);
-  }, [isAutoSpin, isDragging]);
+  }, [isAutoSpin, isDragging, enabledItems.length]);
 
   const handleMouseDown = (e) => {
+    if (enabledItems.length === 0) return;
     setIsDragging(true);
     startXRef.current = e.clientX || (e.touches && e.touches[0].clientX) || 0;
     currentAngleRef.current = rotationAngle;
@@ -62,7 +69,9 @@ export default function OrbitalImageWheel({ onSelectTransformation }) {
     setIsDragging(false);
   };
 
-  const radius = 260;
+  // Dynamic 3D Radius based on total enabled items N
+  const total = enabledItems.length;
+  const radius = Math.max(240, Math.min(420, 200 + total * 15));
 
   return (
     <section id="orbital-work" className="py-24 relative overflow-hidden bg-[#F5E5E1] text-[#5A1C22]">
@@ -86,93 +95,125 @@ export default function OrbitalImageWheel({ onSelectTransformation }) {
           <div className="flex items-center justify-center gap-4 mt-6">
             <button
               onClick={() => setIsAutoSpin(!isAutoSpin)}
+              disabled={total === 0}
               className={`px-4 py-2 rounded-full text-xs font-semibold border transition-all flex items-center gap-2 ${
                 isAutoSpin 
                   ? 'border-[#5A1C22] text-[#5A1C22] bg-white' 
                   : 'border-[#E8D2CC] text-[#5A1C22]/60 bg-white'
-              }`}
+              } disabled:opacity-50`}
             >
-              <RotateCw className={`w-3.5 h-3.5 ${isAutoSpin ? 'animate-spin' : ''}`} />
+              <RotateCw className={`w-3.5 h-3.5 ${isAutoSpin && total > 0 ? 'animate-spin' : ''}`} />
               <span>{isAutoSpin ? 'Pause Rotation' : 'Auto Rotate'}</span>
             </button>
+
+            <span className="text-xs text-[#5A1C22]/60 font-mono">
+              ({total} {total === 1 ? 'Artwork' : 'Artworks'} Live)
+            </span>
           </div>
         </div>
+
+        {/* Empty / Loading State */}
+        {total === 0 && !loading && (
+          <div className="my-16 p-12 text-center bg-white/80 rounded-3xl border border-[#E8D2CC] max-w-md mx-auto shadow-xl">
+            <div className="w-12 h-12 rounded-full bg-[#F5E5E1] text-[#5A1C22] flex items-center justify-center mx-auto mb-3">
+              <EyeOff className="w-6 h-6" />
+            </div>
+            <h3 className="font-serif text-xl font-bold text-[#5A1C22] mb-1">Portfolio Updating</h3>
+            <p className="text-xs text-[#5A1C22]/70 font-light">
+              New artist work is currently being prepared. Check back soon!
+            </p>
+          </div>
+        )}
 
         {/* 3D Orbital Canvas Container */}
-        <div 
-          className="relative h-[550px] sm:h-[600px] w-full flex items-center justify-center cursor-grab active:cursor-grabbing select-none"
-          onMouseDown={handleMouseDown}
-          onMouseMove={handleMouseMove}
-          onMouseUp={handleMouseUp}
-          onTouchStart={handleMouseDown}
-          onTouchMove={handleMouseMove}
-          onTouchEnd={handleMouseUp}
-        >
-          
-          {/* Center Brand Core */}
-          <div className="absolute z-0 w-28 h-28 rounded-full border border-[#5A1C22]/30 flex flex-col items-center justify-center text-center p-2 bg-white shadow-xl">
-            <span className="font-serif text-sm font-bold text-[#5A1C22]">AESTHERA</span>
-            <span className="text-[9px] text-[#5A1C22]/70">Portfolio</span>
-          </div>
+        {total > 0 && (
+          <div 
+            className="relative h-[550px] sm:h-[600px] w-full flex items-center justify-center cursor-grab active:cursor-grabbing select-none"
+            onMouseDown={handleMouseDown}
+            onMouseMove={handleMouseMove}
+            onMouseUp={handleMouseUp}
+            onTouchStart={handleMouseDown}
+            onTouchMove={handleMouseMove}
+            onTouchEnd={handleMouseUp}
+          >
+            
+            {/* Center Brand Core */}
+            <div className="absolute z-0 w-28 h-28 rounded-full border border-[#5A1C22]/30 flex flex-col items-center justify-center text-center p-2 bg-white shadow-xl">
+              <span className="font-serif text-sm font-bold text-[#5A1C22]">AESTHERA</span>
+              <span className="text-[9px] text-[#5A1C22]/70">Portfolio</span>
+            </div>
 
-          {/* Orbit Line Ring */}
-          <div className="absolute w-[540px] h-[540px] rounded-full border border-dashed border-[#5A1C22]/20 pointer-events-none" />
+            {/* Dynamic Orbit Line Ring */}
+            <div 
+              style={{ width: `${radius * 2.1}px`, height: `${radius * 2.1}px` }}
+              className="absolute rounded-full border border-dashed border-[#5A1C22]/20 pointer-events-none transition-all duration-500" 
+            />
 
-          {/* Rotating Cards Orbit */}
-          <div className="relative w-full h-full flex items-center justify-center perspective-[1000px]">
-            {artistWorkItems.map((item, index) => {
-              const total = artistWorkItems.length;
-              const angle = (index * (360 / total) + rotationAngle) % 360;
-              const radian = (angle * Math.PI) / 180;
-              
-              const x = Math.sin(radian) * radius;
-              const z = Math.cos(radian) * radius;
-              const scale = (z + radius) / (2 * radius) * 0.45 + 0.65;
-              const opacity = (z + radius) / (2 * radius) * 0.7 + 0.3;
-              const zIndex = Math.round((z + radius) * 10);
+            {/* Dynamic Rotating Cards Orbit */}
+            <div className="relative w-full h-full flex items-center justify-center perspective-[1000px]">
+              {enabledItems.map((item, index) => {
+                // Dynamic angular calculation for N items
+                const angle = (index * (360 / total) + rotationAngle) % 360;
+                const radian = (angle * Math.PI) / 180;
+                
+                const x = Math.sin(radian) * radius;
+                const z = Math.cos(radian) * radius;
+                const scale = (z + radius) / (2 * radius) * 0.45 + 0.65;
+                const opacity = (z + radius) / (2 * radius) * 0.7 + 0.3;
+                const zIndex = Math.round((z + radius) * 10);
 
-              return (
-                <div
-                  key={item.id}
-                  onClick={() => setSelectedItem(item)}
-                  style={{
-                    transform: `translate3d(${x}px, 0px, ${z}px) scale(${scale})`,
-                    opacity: opacity,
-                    zIndex: zIndex,
-                  }}
-                  className="absolute cursor-pointer group transition-transform duration-75 ease-out"
-                >
-                  <div className="w-56 sm:w-64 rounded-2xl p-2.5 bg-white border border-[#E8D2CC] shadow-2xl hover:border-[#5A1C22] transition-all">
-                    
-                    <div className="relative h-72 rounded-xl overflow-hidden mb-2">
-                      <img
-                        src={item.image}
-                        alt={item.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        onError={(e) => {
-                          e.currentTarget.src = item.fallbackImage;
-                        }}
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#5A1C22]/60 via-transparent to-transparent" />
+                return (
+                  <div
+                    key={item.id}
+                    onClick={() => setSelectedItem(item)}
+                    style={{
+                      transform: `translate3d(${x}px, 0px, ${z}px) scale(${scale})`,
+                      opacity: opacity,
+                      zIndex: zIndex,
+                    }}
+                    className="absolute cursor-pointer group transition-transform duration-75 ease-out"
+                  >
+                    <div className="w-56 sm:w-64 rounded-2xl p-2.5 bg-white border border-[#E8D2CC] shadow-2xl hover:border-[#5A1C22] transition-all">
                       
-                      <div className="absolute bottom-3 right-3 p-2 rounded-full bg-white text-[#5A1C22] opacity-0 group-hover:opacity-100 transition-opacity">
-                        <ZoomIn className="w-4 h-4" />
+                      <div className="relative h-72 rounded-xl overflow-hidden mb-2">
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          loading="lazy"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          onError={(e) => {
+                            if (item.fallbackImage) {
+                              e.currentTarget.src = item.fallbackImage;
+                            }
+                          }}
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#5A1C22]/60 via-transparent to-transparent" />
+                        
+                        <div className="absolute bottom-3 right-3 p-2 rounded-full bg-white text-[#5A1C22] opacity-0 group-hover:opacity-100 transition-opacity">
+                          <ZoomIn className="w-4 h-4" />
+                        </div>
                       </div>
-                    </div>
 
-                    <div className="px-1 py-1 text-center">
-                      <h4 className="font-serif text-sm font-bold text-[#5A1C22]">
-                        {item.title}
-                      </h4>
-                    </div>
+                      {/* Dynamic Title from CMS */}
+                      <div className="px-1 py-1 text-center">
+                        <h4 className="font-serif text-sm font-bold text-[#5A1C22] truncate">
+                          {item.title}
+                        </h4>
+                        {item.description && (
+                          <p className="text-[10px] text-[#5A1C22]/70 truncate font-light mt-0.5">
+                            {item.description}
+                          </p>
+                        )}
+                      </div>
 
+                    </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
 
-        </div>
+          </div>
+        )}
 
         {/* Modal Lightbox */}
         {selectedItem && (
@@ -193,14 +234,22 @@ export default function OrbitalImageWheel({ onSelectTransformation }) {
                     alt={selectedItem.title}
                     className="w-full h-auto max-h-[60vh] object-cover mx-auto"
                     onError={(e) => {
-                      e.currentTarget.src = selectedItem.fallbackImage;
+                      if (selectedItem.fallbackImage) {
+                        e.currentTarget.src = selectedItem.fallbackImage;
+                      }
                     }}
                   />
                 </div>
 
-                <h3 className="font-serif text-2xl font-bold text-[#5A1C22] mb-4">
+                <h3 className="font-serif text-2xl font-bold text-[#5A1C22] mb-2 text-center">
                   {selectedItem.title}
                 </h3>
+
+                {selectedItem.description && (
+                  <p className="text-xs text-[#5A1C22]/80 text-center font-light mb-6 max-w-md">
+                    {selectedItem.description}
+                  </p>
+                )}
 
                 <button
                   onClick={() => {

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "ref-01",
+    "title": "Artist Work Reference 01",
+    "description": "Signature dry sculpting and natural volume enhancement",
+    "image": "/assets/artist/artist-reference-01.png",
+    "fallbackImage": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+    "order": 1,
+    "enabled": true
+  },
+  {
+    "id": "ref-02",
+    "title": "Artist Work Reference 02",
+    "description": "Moisture-lock hydration and crown shape definition",
+    "image": "/assets/artist/artist-reference-02.png",
+    "fallbackImage": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=800&q=80",
+    "order": 2,
+    "enabled": true
+  },
+  {
+    "id": "ref-03",
+    "title": "Artist Work Reference 03",
+    "description": "Botanical steam therapy finish enhancing natural shine and spring",
+    "image": "/assets/artist/artist-reference-03.png",
+    "fallbackImage": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80",
+    "order": 3,
+    "enabled": true
+  },
+  {
+    "id": "ref-04",
+    "title": "Artist Work Reference 04",
+    "description": "Custom botanical gloss and texture sculpting",
+    "image": "/assets/artist/artist-reference-04.png",
+    "fallbackImage": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80",
+    "order": 4,
+    "enabled": true
+  }
+]
